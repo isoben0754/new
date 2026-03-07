@@ -1,13 +1,931 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>資産ポートフォリオ管理</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>資産ポートフォリオ管理</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --bg2: #1e2130;
+      --bg3: #161929;
+      --border: #2d3148;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --accent: #6366f1;
+      --accent2: #5254cc;
+      --green: #34d399;
+      --red: #f87171;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    nav { display: flex; gap: 4px; }
+    .nav-btn {
+      padding: 7px 16px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      color: var(--text2);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .nav-btn:hover { background: var(--border); color: var(--text); }
+    .nav-btn.active { background: #6366f111; color: #818cf8; }
+
+    /* ── Main ── */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ── Summary ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .summary-card.pos { background: #0d1f19; border-color: #10b98133; }
+    .summary-card.neg { background: #1f0d0d; border-color: #ef444433; }
+    .s-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+    .s-value { font-size: 24px; font-weight: 700; color: var(--text); }
+    .s-value.pos { color: var(--green); }
+    .s-value.neg { color: var(--red); }
+    .s-sub { font-size: 13px; font-weight: 500; margin-top: 4px; }
+    .s-sub.pos { color: var(--green); }
+    .s-sub.neg { color: var(--red); }
+    .s-unit { font-size: 14px; font-weight: 400; color: var(--text2); margin-left: 4px; }
+
+    /* ── Charts ── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .chart-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 16px;
+    }
+    .chart-wrap { position: relative; height: 280px; }
+
+    /* ── Breakdown ── */
+    .breakdown {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .bd-row { display: flex; align-items: center; gap: 12px; }
+    .bd-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .bd-label { font-size: 13px; color: #cbd5e1; width: 90px; flex-shrink: 0; }
+    .bd-bar { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .bd-fill { height: 100%; border-radius: 3px; transition: width .5s; }
+    .bd-pct { width: 50px; text-align: right; font-size: 13px; color: var(--text2); }
+    .bd-val { width: 130px; text-align: right; font-size: 13px; font-weight: 600; color: var(--text); }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-title { font-size: 20px; font-weight: 700; }
+
+    /* ── Add Button ── */
+    #add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      margin-bottom: 20px;
+    }
+    #add-btn:hover { background: var(--accent2); }
+
+    /* ── Modal ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .modal-header h2 { font-size: 20px; font-weight: 700; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text2);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .close-btn:hover { background: var(--border); color: var(--text); }
+
+    form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .form-row .field { flex: 1; min-width: 140px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--text2); font-weight: 500; }
+    .field em { color: var(--red); font-style: normal; }
+    .field input, .field select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field input::placeholder { color: #4b5563; }
+    .field select option { background: var(--bg2); }
+
+    .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+    .btn-cancel {
+      padding: 10px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text2);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-cancel:hover { border-color: var(--accent); color: var(--text); }
+    .btn-submit {
+      padding: 10px 24px;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-submit:hover { background: var(--accent2); }
+
+    /* ── Filters ── */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text2);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active { border-color: var(--accent); color: var(--accent); background: #6366f111; }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th {
+      background: var(--bg3);
+      padding: 12px 16px;
+      text-align: left;
+      color: var(--text3);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    thead th:hover { color: var(--text); }
+    tbody tr { border-top: 1px solid var(--bg2); transition: background .15s; }
+    tbody tr:hover { background: #1a1e2e; }
+    tbody td { padding: 14px 16px; vertical-align: middle; }
+
+    .asset-name { font-weight: 600; color: var(--text); }
+    .asset-ticker { font-size: 12px; color: var(--text3); margin-top: 2px; }
+    .asset-memo { font-size: 12px; color: var(--text3); font-style: italic; margin-top: 2px; }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .pos-text { color: var(--green); font-weight: 600; }
+    .neg-text { color: var(--red); font-weight: 600; }
+
+    .action-btns { display: flex; gap: 6px; }
+    .action-btns button {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all .2s;
+      color: var(--text2);
+    }
+    .action-btns .edit-btn:hover { background: var(--border); }
+    .action-btns .del-btn:hover { background: #2d1e1e; border-color: var(--red); }
+
+    /* inline edit */
+    .inline-input {
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 5px 8px;
+      color: var(--text);
+      font-size: 13px;
+      width: 90px;
+      outline: none;
+    }
+    .save-btn {
+      padding: 5px 10px;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text3);
+    }
+    .empty .icon { font-size: 48px; margin-bottom: 16px; }
+    .empty p { font-size: 15px; line-height: 1.8; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text3);
+      font-size: 13px;
+      border-top: 1px solid var(--bg2);
+      margin-top: 32px;
+    }
+
+    /* ── Tabs ── */
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 0 16px; }
+      .logo-text { display: none; }
+      main { padding: 20px 16px; }
+      .bd-val { width: 100px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span>📈</span>
+      <span class="logo-text">資産ポートフォリオ管理</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('dashboard')">ダッシュボード</button>
+      <button class="nav-btn" onclick="switchTab('assets')">銘柄一覧</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Summary -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="s-label">総資産評価額</div>
+      <div class="s-value" id="s-total">¥0</div>
+    </div>
+    <div class="summary-card">
+      <div class="s-label">総取得金額</div>
+      <div class="s-value" id="s-cost">¥0</div>
+    </div>
+    <div class="summary-card" id="s-gl-card">
+      <div class="s-label">損益</div>
+      <div class="s-value" id="s-gl">¥0</div>
+      <div class="s-sub" id="s-gl-pct">—</div>
+    </div>
+    <div class="summary-card">
+      <div class="s-label">保有銘柄数</div>
+      <div class="s-value" id="s-count">0<span class="s-unit">銘柄</span></div>
+    </div>
+  </div>
+
+  <!-- Dashboard Tab -->
+  <div id="tab-dashboard" class="tab active">
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">カテゴリ別配分</div>
+        <div class="chart-wrap"><canvas id="pie-chart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">銘柄別 取得金額 vs 評価額（上位10）</div>
+        <div class="chart-wrap"><canvas id="bar-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="section-header">
+      <h2 class="section-title">保有銘柄</h2>
+    </div>
+    <button id="add-btn" onclick="openModal()">＋ 銘柄を追加</button>
+    <div class="filters" id="filters-dashboard"></div>
+    <div class="table-wrap"><table id="table-dashboard"><thead></thead><tbody></tbody></table></div>
+    <div class="empty" id="empty-dashboard" style="display:none">
+      <div class="icon">📊</div>
+      <p>まだ銘柄が登録されていません。<br>「銘柄を追加」から追加してください。</p>
+    </div>
+  </div>
+
+  <!-- Assets Tab -->
+  <div id="tab-assets" class="tab">
+    <div class="section-header">
+      <h2 class="section-title">銘柄一覧</h2>
+    </div>
+    <button id="add-btn2" onclick="openModal()" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:20px;">＋ 銘柄を追加</button>
+    <div class="filters" id="filters-assets"></div>
+    <div class="table-wrap"><table id="table-assets"><thead></thead><tbody></tbody></table></div>
+    <div class="empty" id="empty-assets" style="display:none">
+      <div class="icon">📊</div>
+      <p>まだ銘柄が登録されていません。<br>「銘柄を追加」から追加してください。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>データはブラウザのローカルストレージに保存されます。</p>
+</footer>
+
+<!-- Modal -->
+<div class="overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>銘柄を追加</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <form id="asset-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field form-row" style="flex:2;min-width:200px">
+          <div class="field" style="flex:2">
+            <label>銘柄名 <em>*</em></label>
+            <input name="name" placeholder="例: トヨタ自動車" required />
+          </div>
+          <div class="field" style="flex:1">
+            <label>ティッカー</label>
+            <input name="ticker" placeholder="例: 7203" />
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>カテゴリ <em>*</em></label>
+          <select name="category">
+            <option value="stock">株式</option>
+            <option value="crypto">仮想通貨</option>
+            <option value="bond">債券</option>
+            <option value="realestate">不動産</option>
+            <option value="cash">現金・預金</option>
+            <option value="commodity">コモディティ</option>
+            <option value="fund">投資信託</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>通貨</label>
+          <select name="currency">
+            <option value="JPY">JPY（円）</option>
+            <option value="USD">USD（ドル）</option>
+            <option value="EUR">EUR（ユーロ）</option>
+            <option value="BTC">BTC</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>保有数量 <em>*</em></label>
+          <input type="number" name="quantity" placeholder="0" min="0" step="any" required />
+        </div>
+        <div class="field">
+          <label>取得単価 <em>*</em></label>
+          <input type="number" name="purchasePrice" placeholder="0" min="0" step="any" required />
+        </div>
+        <div class="field">
+          <label>現在単価 <em>*</em></label>
+          <input type="number" name="currentPrice" placeholder="0" min="0" step="any" required />
+        </div>
+      </div>
+      <div class="field">
+        <label>メモ</label>
+        <input name="memo" placeholder="任意のメモ" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="closeModal()">キャンセル</button>
+        <button type="submit" class="btn-submit">追加する</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ── Constants ──────────────────────────────────────────────────
+const STORAGE_KEY = 'portfolio_v2'
+const CATEGORIES = [
+  { value: 'stock',       label: '株式',      color: '#6366f1' },
+  { value: 'crypto',      label: '仮想通貨',   color: '#f59e0b' },
+  { value: 'bond',        label: '債券',      color: '#10b981' },
+  { value: 'realestate',  label: '不動産',    color: '#ef4444' },
+  { value: 'cash',        label: '現金・預金', color: '#3b82f6' },
+  { value: 'commodity',   label: 'コモディティ', color: '#8b5cf6' },
+  { value: 'fund',        label: '投資信託',   color: '#ec4899' },
+  { value: 'other',       label: 'その他',    color: '#6b7280' },
+]
+const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.value, c]))
+
+// ── State ──────────────────────────────────────────────────────
+let assets = []
+let sortKey = 'name'
+let sortDir = 'asc'
+let activeFilter = 'all'
+let currentTab = 'dashboard'
+let pieChart = null
+let barChart = null
+
+// ── Persistence ────────────────────────────────────────────────
+function load() {
+  try { assets = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [] } catch { assets = [] }
+}
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(assets))
+}
+
+// ── Formatting ────────────────────────────────────────────────
+function fmtJPY(n) {
+  return new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY', maximumFractionDigits: 0 }).format(n)
+}
+function fmtNum(n) {
+  return new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 4 }).format(n)
+}
+function fmtCurrency(n, cur) {
+  if (cur === 'JPY') return fmtJPY(n)
+  return new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 6 }).format(n) + ' ' + cur
+}
+
+// ── Tab ───────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'))
+  document.getElementById('tab-' + tab).classList.add('active')
+  document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', (i === 0 && tab === 'dashboard') || (i === 1 && tab === 'assets'))
+  })
+  render()
+}
+
+// ── Modal ─────────────────────────────────────────────────────
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open')
+  document.getElementById('asset-form').reset()
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open')
+}
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal()
+})
+
+// ── Add Asset ─────────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault()
+  const fd = new FormData(e.target)
+  const asset = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+    name: fd.get('name').trim(),
+    ticker: fd.get('ticker').trim(),
+    category: fd.get('category'),
+    currency: fd.get('currency'),
+    quantity: parseFloat(fd.get('quantity')),
+    purchasePrice: parseFloat(fd.get('purchasePrice')),
+    currentPrice: parseFloat(fd.get('currentPrice')),
+    memo: fd.get('memo').trim(),
+    createdAt: new Date().toISOString(),
+  }
+  assets.push(asset)
+  save()
+  closeModal()
+  render()
+}
+
+// ── Delete ────────────────────────────────────────────────────
+function deleteAsset(id) {
+  if (!confirm('この銘柄を削除しますか？')) return
+  assets = assets.filter(a => a.id !== id)
+  save()
+  render()
+}
+
+// ── Inline Edit ───────────────────────────────────────────────
+function startEdit(id) {
+  const a = assets.find(x => x.id === id)
+  const tr = document.querySelector(`tr[data-id="${id}"]`)
+  if (!tr || !a) return
+  const cells = tr.querySelectorAll('td')
+
+  // quantity cell (index 2)
+  cells[2].innerHTML = `<input class="inline-input" id="eq-${id}" value="${a.quantity}" type="number" min="0" step="any" style="width:80px"/>`
+  // currentPrice cell (index 4)
+  cells[4].innerHTML = `<input class="inline-input" id="ep-${id}" value="${a.currentPrice}" type="number" min="0" step="any" style="width:90px"/>`
+  // actions cell
+  cells[8].innerHTML = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <input class="inline-input" id="em-${id}" value="${a.memo||''}" placeholder="メモ" style="width:80px"/>
+      <button class="save-btn" onclick="saveEdit('${id}')">保存</button>
+      <button class="save-btn" style="background:var(--border)" onclick="render()">✕</button>
+    </div>`
+}
+
+function saveEdit(id) {
+  const qty = parseFloat(document.getElementById('eq-' + id)?.value)
+  const price = parseFloat(document.getElementById('ep-' + id)?.value)
+  const memo = document.getElementById('em-' + id)?.value || ''
+  if (isNaN(qty) || isNaN(price)) return
+  const a = assets.find(x => x.id === id)
+  if (!a) return
+  a.quantity = qty
+  a.currentPrice = price
+  a.memo = memo
+  save()
+  render()
+}
+
+// ── Sort ──────────────────────────────────────────────────────
+function setSort(key) {
+  if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc'
+  else { sortKey = key; sortDir = 'asc' }
+  render()
+}
+
+function sortAssets(list) {
+  return [...list].sort((a, b) => {
+    let av, bv
+    switch (sortKey) {
+      case 'name': av = a.name; bv = b.name; break
+      case 'value': av = a.currentPrice * a.quantity; bv = b.currentPrice * b.quantity; break
+      case 'gl': av = (a.currentPrice - a.purchasePrice) * a.quantity; bv = (b.currentPrice - b.purchasePrice) * b.quantity; break
+      case 'glpct':
+        av = a.purchasePrice > 0 ? (a.currentPrice - a.purchasePrice) / a.purchasePrice : 0
+        bv = b.purchasePrice > 0 ? (b.currentPrice - b.purchasePrice) / b.purchasePrice : 0; break
+      default: av = a.name; bv = b.name
+    }
+    if (typeof av === 'string') return sortDir === 'asc' ? av.localeCompare(bv, 'ja') : bv.localeCompare(av, 'ja')
+    return sortDir === 'asc' ? av - bv : bv - av
+  })
+}
+
+// ── Computed ──────────────────────────────────────────────────
+function compute() {
+  const totalValue = assets.reduce((s, a) => s + a.currentPrice * a.quantity, 0)
+  const totalCost  = assets.reduce((s, a) => s + a.purchasePrice * a.quantity, 0)
+  const gl = totalValue - totalCost
+  const glPct = totalCost > 0 ? (gl / totalCost) * 100 : 0
+
+  const byCategory = CATEGORIES.map(c => {
+    const val = assets.filter(a => a.category === c.value)
+                      .reduce((s, a) => s + a.currentPrice * a.quantity, 0)
+    return { ...c, value: val }
+  }).filter(c => c.value > 0)
+
+  return { totalValue, totalCost, gl, glPct, byCategory }
+}
+
+// ── Render Summary ────────────────────────────────────────────
+function renderSummary({ totalValue, totalCost, gl, glPct }) {
+  document.getElementById('s-total').textContent = fmtJPY(totalValue)
+  document.getElementById('s-cost').textContent  = fmtJPY(totalCost)
+
+  const glEl  = document.getElementById('s-gl')
+  const glPEl = document.getElementById('s-gl-pct')
+  const card  = document.getElementById('s-gl-card')
+
+  const pos = gl >= 0
+  glEl.textContent = (pos ? '+' : '') + fmtJPY(gl)
+  glEl.className   = 's-value ' + (pos ? 'pos' : 'neg')
+  glPEl.textContent = (pos ? '▲ +' : '▼ ') + Math.abs(glPct).toFixed(2) + '%'
+  glPEl.className   = 's-sub ' + (pos ? 'pos' : 'neg')
+  card.className    = 'summary-card ' + (pos ? 'pos' : 'neg')
+
+  document.getElementById('s-count').innerHTML =
+    `${assets.length}<span class="s-unit">銘柄</span>`
+}
+
+// ── Render Charts ─────────────────────────────────────────────
+function renderCharts({ byCategory }) {
+  // Pie
+  const pieCanvas = document.getElementById('pie-chart')
+  if (pieChart) { pieChart.destroy(); pieChart = null }
+  if (byCategory.length > 0) {
+    pieChart = new Chart(pieCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: byCategory.map(c => c.label),
+        datasets: [{
+          data: byCategory.map(c => c.value),
+          backgroundColor: byCategory.map(c => c.color),
+          borderColor: '#0f1117',
+          borderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 12 }, padding: 12 } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const val = ctx.parsed
+                const total = ctx.dataset.data.reduce((a, b) => a + b, 0)
+                const pct = total > 0 ? (val / total * 100).toFixed(1) : 0
+                return ` ${fmtJPY(val)}  (${pct}%)`
+              }
+            }
+          }
+        }
+      }
+    })
+  }
+
+  // Bar
+  const barCanvas = document.getElementById('bar-chart')
+  if (barChart) { barChart.destroy(); barChart = null }
+  const top10 = [...assets]
+    .sort((a, b) => b.currentPrice * b.quantity - a.currentPrice * a.quantity)
+    .slice(0, 10)
+
+  if (top10.length > 0) {
+    barChart = new Chart(barCanvas, {
+      type: 'bar',
+      data: {
+        labels: top10.map(a => a.name.length > 8 ? a.name.slice(0, 8) + '…' : a.name),
+        datasets: [
+          {
+            label: '取得金額',
+            data: top10.map(a => a.purchasePrice * a.quantity),
+            backgroundColor: '#47556988',
+            borderRadius: 4,
+          },
+          {
+            label: '評価額',
+            data: top10.map(a => a.currentPrice * a.quantity),
+            backgroundColor: '#6366f1cc',
+            borderRadius: 4,
+          },
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: '#94a3b8', font: { size: 12 } } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmtJPY(ctx.parsed.y)}` } }
+        },
+        scales: {
+          x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { display: false } },
+          y: {
+            ticks: {
+              color: '#64748b', font: { size: 11 },
+              callback: v => v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v >= 1e3 ? (v/1e3).toFixed(0)+'K' : v
+            },
+            grid: { color: '#2d3148' }
+          },
+        }
+      }
+    })
+  }
+}
+
+// ── Render Breakdown ──────────────────────────────────────────
+function renderBreakdown({ byCategory, totalValue }) {
+  const el = document.getElementById('breakdown')
+  if (byCategory.length === 0) { el.style.display = 'none'; return }
+  el.style.display = 'flex'
+  el.innerHTML = byCategory.map(c => {
+    const pct = totalValue > 0 ? (c.value / totalValue * 100) : 0
+    return `
+      <div class="bd-row">
+        <div class="bd-dot" style="background:${c.color}"></div>
+        <div class="bd-label">${c.label}</div>
+        <div class="bd-bar"><div class="bd-fill" style="width:${pct.toFixed(1)}%;background:${c.color}"></div></div>
+        <div class="bd-pct">${pct.toFixed(1)}%</div>
+        <div class="bd-val">${fmtJPY(c.value)}</div>
+      </div>`
+  }).join('')
+}
+
+// ── Render Filters ────────────────────────────────────────────
+function renderFilters(containerId) {
+  const el = document.getElementById(containerId)
+  const usedCats = [...new Set(assets.map(a => a.category))]
+  const btns = [
+    `<button class="filter-btn ${activeFilter==='all'?'active':''}" onclick="setFilter('all')">すべて</button>`,
+    ...CATEGORIES.filter(c => usedCats.includes(c.value)).map(c =>
+      `<button class="filter-btn ${activeFilter===c.value?'active':''}"
+        onclick="setFilter('${c.value}')"
+        style="${activeFilter===c.value?`border-color:${c.color};color:${c.color}`:''}"
+       >${c.label}</button>`
+    )
+  ]
+  el.innerHTML = btns.join('')
+}
+
+function setFilter(cat) {
+  activeFilter = cat
+  render()
+}
+
+// ── Render Table ──────────────────────────────────────────────
+function renderTable(tableId, emptyId) {
+  const table = document.getElementById(tableId)
+  const emptyEl = document.getElementById(emptyId)
+
+  const icon = k => k === sortKey ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ' ↕'
+
+  table.querySelector('thead').innerHTML = `
+    <tr>
+      <th onclick="setSort('name')">銘柄名${icon('name')}</th>
+      <th>カテゴリ</th>
+      <th>数量</th>
+      <th>取得単価</th>
+      <th>現在単価</th>
+      <th onclick="setSort('value')">評価額${icon('value')}</th>
+      <th onclick="setSort('gl')">損益${icon('gl')}</th>
+      <th onclick="setSort('glpct')">損益率${icon('glpct')}</th>
+      <th>操作</th>
+    </tr>`
+
+  const filtered = assets.filter(a => activeFilter === 'all' || a.category === activeFilter)
+  const sorted   = sortAssets(filtered)
+
+  if (sorted.length === 0) {
+    table.style.display = 'none'
+    emptyEl.style.display = 'block'
+    return
+  }
+
+  table.style.display = ''
+  emptyEl.style.display = 'none'
+
+  table.querySelector('tbody').innerHTML = sorted.map(a => {
+    const value = a.currentPrice * a.quantity
+    const cost  = a.purchasePrice * a.quantity
+    const gl    = value - cost
+    const glPct = cost > 0 ? (gl / cost) * 100 : 0
+    const pos   = gl >= 0
+    const cat   = CAT_MAP[a.category] || { label: a.category, color: '#6b7280' }
+
+    return `
+      <tr data-id="${a.id}">
+        <td>
+          <div class="asset-name">${esc(a.name)}</div>
+          ${a.ticker ? `<div class="asset-ticker">${esc(a.ticker)}</div>` : ''}
+          ${a.memo ? `<div class="asset-memo">${esc(a.memo)}</div>` : ''}
+        </td>
+        <td>
+          <span class="cat-badge" style="background:${cat.color}22;color:${cat.color};border-color:${cat.color}44">
+            ${cat.label}
+          </span>
+        </td>
+        <td class="num">${fmtNum(a.quantity)}</td>
+        <td class="num">${fmtCurrency(a.purchasePrice, a.currency)}</td>
+        <td class="num">${fmtCurrency(a.currentPrice, a.currency)}</td>
+        <td class="num">${fmtJPY(value)}</td>
+        <td class="${pos?'pos-text':'neg-text'}">${pos?'+':''}${fmtJPY(gl)}</td>
+        <td class="${pos?'pos-text':'neg-text'}">${pos?'+':''}${glPct.toFixed(2)}%</td>
+        <td>
+          <div class="action-btns">
+            <button class="edit-btn" onclick="startEdit('${a.id}')" title="編集">✏️</button>
+            <button class="del-btn"  onclick="deleteAsset('${a.id}')" title="削除">🗑️</button>
+          </div>
+        </td>
+      </tr>`
+  }).join('')
+}
+
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+}
+
+// ── Main Render ───────────────────────────────────────────────
+function render() {
+  const data = compute()
+  renderSummary(data)
+
+  if (currentTab === 'dashboard') {
+    renderCharts(data)
+    renderBreakdown(data)
+    renderFilters('filters-dashboard')
+    renderTable('table-dashboard', 'empty-dashboard')
+  } else {
+    renderFilters('filters-assets')
+    renderTable('table-assets', 'empty-assets')
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────
+load()
+render()
+</script>
+</body>
 </html>
