@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRIENDS 英語表現マスター | 超高密度学習システム</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #16161f;
+  --bg4: #1c1c28;
+  --accent: #f5a623;
+  --accent2: #e8d5a3;
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --orange: #f97316;
+  --text: #e8e8f0;
+  --text2: #9999bb;
+  --text3: #666688;
+  --border: #2a2a3f;
+  --border2: #1e1e2e;
+  --tag-h: #7c3aed22;
+  --shadow: 0 4px 24px rgba(0,0,0,0.6);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', 'Noto Sans JP', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #1a0a2e 0%, #0f1a2e 50%, #1a1a0a 100%);
+  border-bottom: 2px solid var(--accent);
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 20px rgba(245,166,35,0.2);
+}
+.logo { font-size: 22px; font-weight: 900; letter-spacing: -1px; }
+.logo span:nth-child(1) { color: #ff6b6b; }
+.logo span:nth-child(2) { color: #ffd93d; }
+.logo span:nth-child(3) { color: #6bcb77; }
+.logo span:nth-child(4) { color: #4d96ff; }
+.logo span:nth-child(5) { color: #ff6bcb; }
+.logo span:nth-child(6) { color: #ff9f1c; }
+.logo span:nth-child(7) { color: var(--text2); font-size: 12px; font-weight: 400; }
+.header-title { flex: 1; }
+.header-title h1 { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+.header-title p { font-size: 11px; color: var(--text3); }
+.header-stats { display: flex; gap: 12px; }
+.hstat { text-align: center; }
+.hstat-n { font-size: 18px; font-weight: 800; color: var(--accent); }
+.hstat-l { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── LAYOUT ── */
+.layout { display: grid; grid-template-columns: 280px 1fr; height: calc(100vh - 57px); }
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-header {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+.sidebar-header h2 { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+.season-tabs {
+  display: flex; flex-wrap: wrap; gap: 3px; padding: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.season-tab {
+  padding: 3px 7px; font-size: 10px; font-weight: 700;
+  background: var(--bg4); color: var(--text3);
+  border: 1px solid var(--border); border-radius: 3px;
+  cursor: pointer; transition: all 0.15s;
+}
+.season-tab.active, .season-tab:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.ep-list { flex: 1; overflow-y: auto; padding: 6px; }
+.ep-item {
+  padding: 7px 10px; margin-bottom: 3px;
+  border-radius: 4px; cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.ep-item:hover { background: var(--bg4); border-color: var(--border); }
+.ep-item.active { background: #1a1030; border-color: var(--purple); }
+.ep-item.analyzed { border-left: 3px solid var(--green); padding-left: 7px; }
+.ep-num { font-size: 10px; color: var(--text3); font-weight: 700; }
+.ep-title { font-size: 11px; color: var(--text); font-weight: 600; margin-top: 1px; }
+.ep-badge { font-size: 9px; color: var(--green); float: right; margin-top: 2px; }
+
+.sidebar-custom {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg3);
+}
+.sidebar-custom h3 { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.custom-textarea {
+  width: 100%; height: 80px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 4px;
+  color: var(--text); font-size: 11px; padding: 6px;
+  resize: none; font-family: inherit;
+}
+.custom-textarea:focus { outline: none; border-color: var(--purple); }
+.btn {
+  width: 100%; padding: 7px; margin-top: 5px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; border: none; border-radius: 4px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  letter-spacing: 0.5px; transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-analyze {
+  width: 100%; padding: 8px; margin: 8px 0 0;
+  background: linear-gradient(135deg, var(--accent), var(--orange));
+  color: var(--bg); border: none; border-radius: 4px;
+  font-size: 12px; font-weight: 800; cursor: pointer;
+  letter-spacing: 1px; transition: all 0.2s;
+}
+.btn-analyze:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245,166,35,0.4); }
+.btn-analyze:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── MAIN CONTENT ── */
+.main { overflow-y: auto; background: var(--bg); }
+
+/* ── WELCOME / LOADING ── */
+.welcome {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 400px; text-align: center; padding: 40px;
+}
+.welcome-logo { font-size: 64px; margin-bottom: 16px; }
+.welcome h2 { font-size: 20px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+.welcome p { color: var(--text2); font-size: 13px; max-width: 400px; line-height: 1.7; }
+.welcome-features {
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  margin-top: 20px;
+}
+.feature-chip {
+  padding: 4px 10px; border-radius: 20px; font-size: 11px;
+  border: 1px solid; font-weight: 600;
+}
+
+.loading-state {
+  display: none; align-items: center; justify-content: center; flex-direction: column;
+  min-height: 400px; gap: 16px;
+}
+.loading-state.active { display: flex; }
+.spinner {
+  width: 48px; height: 48px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(--text2); font-size: 13px; }
+.loading-stream {
+  max-width: 600px; max-height: 200px; overflow-y: auto;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px; font-size: 11px;
+  font-family: monospace; color: var(--text3); word-break: break-all;
+}
+
+/* ── RESULTS ── */
+.results { display: none; padding: 16px; }
+.results.active { display: block; }
+
+/* ── EPISODE HEADER ── */
+.ep-header {
+  background: linear-gradient(135deg, #1a1030 0%, #0a1a30 100%);
+  border: 1px solid var(--purple);
+  border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.ep-header-badge {
+  background: var(--purple); color: white;
+  padding: 4px 10px; border-radius: 4px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.ep-header-info { flex: 1; }
+.ep-header-title { font-size: 16px; font-weight: 800; color: var(--text); }
+.ep-header-summary { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.6; }
+.ep-header-stats { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.ep-stat {
+  padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700;
+}
+
+/* ── CATEGORY NAV ── */
+.cat-nav {
+  display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px;
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); padding: 8px 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+.cat-btn {
+  padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--bg2);
+  color: var(--text2); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.cat-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cat-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.cat-count { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 0 5px; font-size: 9px; }
+.cat-btn.active .cat-count { background: rgba(0,0,0,0.2); }
+
+/* ── SECTION ── */
+.section { margin-bottom: 20px; }
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; margin-bottom: 10px;
+  border-radius: 6px; border-left: 4px solid;
+}
+.section-header h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; }
+.section-header .section-count {
+  margin-left: auto; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px; background: rgba(0,0,0,0.3);
+}
+.section-header .section-icon { font-size: 16px; }
+
+/* SECTION COLORS */
+.sec-idioms { border-color: var(--orange); background: #1a0f00; }
+.sec-idioms h2 { color: var(--orange); }
+.sec-phrasal { border-color: var(--blue); background: #001020; }
+.sec-phrasal h2 { color: var(--blue); }
+.sec-slang { border-color: var(--pink); background: #1a0015; }
+.sec-slang h2 { color: var(--pink); }
+.sec-grammar { border-color: var(--green); background: #001510; }
+.sec-grammar h2 { color: var(--green); }
+.sec-conv { border-color: var(--cyan); background: #001520; }
+.sec-conv h2 { color: var(--cyan); }
+.sec-culture { border-color: var(--purple); background: #0f0020; }
+.sec-culture h2 { color: var(--purple); }
+.sec-humor { border-color: var(--red); background: #200000; }
+.sec-humor h2 { color: var(--red); }
+.sec-vocab { border-color: var(--accent2); background: #1a1500; }
+.sec-vocab h2 { color: var(--accent2); }
+.sec-pronun { border-color: #a78bfa; background: #0f0020; }
+.sec-pronun h2 { color: #a78bfa; }
+.sec-chars { border-color: var(--accent); background: #1a1000; }
+.sec-chars h2 { color: var(--accent); }
+
+/* ── GRID LAYOUTS ── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.cards-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 12px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--border2); transform: translateY(-1px); }
+
+.card-expr {
+  font-size: 14px; font-weight: 800; color: var(--text);
+  margin-bottom: 2px; line-height: 1.3;
+}
+.card-reading { font-size: 10px; color: var(--text3); margin-bottom: 4px; }
+.card-meaning {
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  margin-bottom: 6px; padding: 3px 6px;
+  background: rgba(245,166,35,0.08); border-radius: 3px;
+  display: inline-block;
+}
+.card-context {
+  font-size: 10px; color: var(--text2);
+  padding: 5px 8px; background: var(--bg3);
+  border-left: 2px solid var(--border); border-radius: 2px;
+  margin: 5px 0; line-height: 1.5;
+  font-style: italic;
+}
+.card-speaker {
+  display: inline-block; font-size: 9px; font-weight: 800;
+  padding: 1px 5px; border-radius: 3px; margin-bottom: 4px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.speaker-ross { background: #1a2040; color: #6b9fff; }
+.speaker-rachel { background: #1a1030; color: #c77dff; }
+.speaker-monica { background: #201000; color: #ffb347; }
+.speaker-chandler { background: #001a10; color: #6bffb3; }
+.speaker-joey { background: #1a0010; color: #ff6bcb; }
+.speaker-phoebe { background: #1a1a00; color: #ffff6b; }
+.speaker-all { background: var(--bg4); color: var(--text3); }
+
+.tags-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.tag {
+  padding: 1px 5px; border-radius: 2px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.tag-everyday { background: #10b98120; color: var(--green); border: 1px solid #10b98130; }
+.tag-common { background: #3b82f620; color: var(--blue); border: 1px solid #3b82f630; }
+.tag-occasional { background: #8b5cf620; color: var(--purple); border: 1px solid #8b5cf630; }
+.tag-casual { background: #f9731620; color: var(--orange); border: 1px solid #f9731630; }
+.tag-neutral { background: #06b6d420; color: var(--cyan); border: 1px solid #06b6d430; }
+.tag-formal { background: #ec489920; color: var(--pink); border: 1px solid #ec489930; }
+.tag-b1 { background: #10b98120; color: var(--green); }
+.tag-b2 { background: #3b82f620; color: var(--blue); }
+.tag-c1 { background: #f9731620; color: var(--orange); }
+.tag-c2 { background: #ef444420; color: var(--red); }
+.tag-sarcasm { background: #ef444420; color: var(--red); }
+.tag-irony { background: #8b5cf620; color: var(--purple); }
+.tag-wordplay { background: #06b6d420; color: var(--cyan); }
+
+.card-note { font-size: 10px; color: var(--text2); margin-top: 4px; }
+.card-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; margin-bottom: 2px; }
+.mini-list { list-style: none; padding: 0; }
+.mini-list li { font-size: 10px; color: var(--text2); padding: 1px 0; }
+.mini-list li::before { content: "→ "; color: var(--text3); }
+
+/* PHRASAL VERB CARD */
+.pv-main { display: flex; align-items: baseline; gap: 6px; }
+.pv-verb { font-size: 15px; font-weight: 900; color: var(--blue); }
+.pv-sep { color: var(--text3); font-size: 12px; }
+.pv-parts { font-size: 11px; color: var(--text3); }
+
+/* GRAMMAR CARD */
+.grammar-structure {
+  font-family: monospace; font-size: 11px;
+  color: var(--green); background: var(--bg3);
+  padding: 4px 8px; border-radius: 3px; margin: 4px 0;
+  border: 1px solid #10b98130;
+}
+
+/* CHARACTER SPEECH SECTION */
+.chars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.char-card {
+  border: 1px solid var(--border); border-radius: 6px; padding: 10px;
+  background: var(--bg2);
+}
+.char-name { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.char-trait { font-size: 10px; color: var(--text2); padding: 2px 0; }
+.char-trait::before { content: "• "; color: var(--text3); }
+.char-example {
+  margin-top: 6px; font-size: 10px; color: var(--text3);
+  font-style: italic; border-left: 2px solid var(--border);
+  padding-left: 6px;
+}
+
+/* STATS BAR */
+.stats-bar {
+  display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.stat-box {
+  flex: 1; min-width: 80px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; text-align: center;
+}
+.stat-box-n { font-size: 20px; font-weight: 900; }
+.stat-box-l { font-size: 9px; color: var(--text3); text-transform: uppercase; margin-top: 1px; }
+.stat-b1 { color: var(--green); }
+.stat-b2 { color: var(--blue); }
+.stat-c1 { color: var(--orange); }
+.stat-c2 { color: var(--red); }
+.stat-total { color: var(--accent); }
+
+/* SEARCH BAR */
+.search-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+.search-input {
+  flex: 1; padding: 6px 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; color: var(--text); font-size: 12px;
+}
+.search-input:focus { outline: none; border-color: var(--purple); }
+.search-input::placeholder { color: var(--text3); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* PROGRESS */
+.progress-container { padding: 12px; }
+.progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--accent)); transition: width 0.3s; }
+.progress-text { font-size: 10px; color: var(--text3); text-align: center; margin-top: 4px; }
+
+/* ERROR */
+.error-box {
+  padding: 12px 16px; background: #200a0a; border: 1px solid var(--red);
+  border-radius: 6px; color: var(--red); font-size: 12px; margin: 16px;
+}
+
+/* TOOLTIP (hover for detail) */
+.has-tip { position: relative; cursor: help; border-bottom: 1px dotted var(--text3); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { height: auto; max-height: 50vh; }
+  .cards-grid, .cards-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ANIMATION */
+.card { animation: fadeUp 0.2s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* DENSITY TOGGLE */
+.density-compact .card { padding: 6px 8px; }
+.density-compact .card-expr { font-size: 12px; }
+.density-compact .card-context { display: none; }
+.density-compact .mini-list { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <span>F</span><span>R</span><span>I</span><span>E</span><span>N</span><span>D</span><span>S</span>
+    <span>&nbsp;英語表現マスター</span>
+  </div>
+  <div class="header-title">
+    <h1>SUPER HIGH-DENSITY EXPRESSION EXTRACTOR</h1>
+    <p>Claude Opus 4.6 × Adaptive Thinking — 全話対応・超高密度英語学習システム</p>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-n" id="hstat-eps">10</div><div class="hstat-l">収録話数</div></div>
+    <div class="hstat"><div class="hstat-n" id="hstat-cats">9</div><div class="hstat-l">分析カテゴリ</div></div>
+    <div class="hstat"><div class="hstat-n" id="hstat-analyzed">0</div><div class="hstat-l">分析済</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>📺 エピソード選択</h2>
+    </div>
+    <div class="season-tabs" id="seasonTabs"></div>
+    <div class="ep-list" id="epList"></div>
+    <div class="sidebar-custom">
+      <h3>🖊 カスタムスクリプト入力</h3>
+      <textarea class="custom-textarea" id="customScript"
+        placeholder="フレンズの任意のスクリプトをここに貼り付けてください...&#10;（英語台本テキスト）"></textarea>
+      <div style="display:flex;gap:4px;">
+        <input type="number" id="customSeason" placeholder="S" min="1" max="10"
+          style="width:40px;padding:4px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);font-size:11px;">
+        <input type="number" id="customEpisode" placeholder="EP" min="1" max="30"
+          style="width:45px;padding:4px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);font-size:11px;">
+      </div>
+      <button class="btn" id="btnCustomAnalyze" onclick="analyzeCustom()">カスタム解析 →</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main" id="mainContent">
+    <!-- WELCOME -->
+    <div class="welcome" id="welcomeState">
+      <div class="welcome-logo">📺</div>
+      <h2>FRIENDS 英語表現マスター</h2>
+      <p>フレンズの全話スクリプトから重要表現を超高密度に抽出・解説します。<br>
+      イディオム・句動詞・スラング・文法パターン・発音・文化的背景まで網羅的に分析。</p>
+      <div class="welcome-features">
+        <span class="feature-chip" style="color:var(--orange);border-color:var(--orange)">💡 イディオム</span>
+        <span class="feature-chip" style="color:var(--blue);border-color:var(--blue)">🔗 句動詞</span>
+        <span class="feature-chip" style="color:var(--pink);border-color:var(--pink)">🎙 スラング</span>
+        <span class="feature-chip" style="color:var(--green);border-color:var(--green)">📐 文法パターン</span>
+        <span class="feature-chip" style="color:var(--cyan);border-color:var(--cyan)">💬 会話表現</span>
+        <span class="feature-chip" style="color:var(--purple);border-color:var(--purple)">🇺🇸 文化背景</span>
+        <span class="feature-chip" style="color:var(--red);border-color:var(--red)">😂 ユーモア</span>
+        <span class="feature-chip" style="color:#a78bfa;border-color:#a78bfa">🔊 発音</span>
+        <span class="feature-chip" style="color:var(--accent);border-color:var(--accent)">🎭 キャラ分析</span>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loadingText">Claude Opus 4.6 が解析中... (Adaptive Thinking 有効)</div>
+      <div class="loading-stream" id="loadingStream"></div>
+      <div class="progress-container" style="width:500px;max-width:100%;">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-text" id="progressText">分析を初期化しています...</div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results" id="resultsState">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+const episodes = {{ episodes | tojson }};
+let currentEpKey = null;
+let currentSeason = null;
+let cache = {};
+let analyzedCount = 0;
+let activeSection = 'all';
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+function init() {
+  const seasons = [...new Set(episodes.map(e => e.season))].sort();
+  document.getElementById('hstat-eps').textContent = episodes.length;
+
+  // Season tabs
+  const tabsEl = document.getElementById('seasonTabs');
+  tabsEl.innerHTML = `<span class="season-tab active" data-s="all" onclick="filterSeason('all',this)">ALL</span>`;
+  seasons.forEach(s => {
+    tabsEl.innerHTML += `<span class="season-tab" data-s="${s}" onclick="filterSeason(${s},this)">S${s}</span>`;
+  });
+
+  renderEpList(episodes);
+}
+
+function filterSeason(s, el) {
+  document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentSeason = s === 'all' ? null : s;
+  const filtered = s === 'all' ? episodes : episodes.filter(e => e.season === s);
+  renderEpList(filtered);
+}
+
+function renderEpList(eps) {
+  const el = document.getElementById('epList');
+  el.innerHTML = eps.map(ep => {
+    const analyzed = cache[ep.key] ? 'analyzed' : '';
+    const badge = cache[ep.key] ? '<span class="ep-badge">✓</span>' : '';
+    return `<div class="ep-item ${analyzed} ${currentEpKey===ep.key?'active':''}" onclick="selectEpisode('${ep.key}')">
+      ${badge}
+      <div class="ep-num">S${String(ep.season).padStart(2,'0')}E${String(ep.episode).padStart(2,'0')}</div>
+      <div class="ep-title">${ep.title}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+//  EPISODE SELECT & ANALYZE
+// ─────────────────────────────────────────────
+function selectEpisode(key) {
+  currentEpKey = key;
+  renderEpList(currentSeason ? episodes.filter(e=>e.season===currentSeason) : episodes);
+
+  if (cache[key]) {
+    showResults(cache[key]);
+    return;
+  }
+  showAnalyzePrompt(key);
+}
+
+function showAnalyzePrompt(key) {
+  const ep = episodes.find(e => e.key === key);
+  const welcome = document.getElementById('welcomeState');
+  welcome.style.display = 'flex';
+  welcome.innerHTML = `
+    <div style="text-align:center;padding:30px;">
+      <div style="font-size:48px;margin-bottom:12px;">🎬</div>
+      <h2 style="font-size:18px;color:var(--accent)">S${String(ep.season).padStart(2,'0')}E${String(ep.episode).padStart(2,'0')}: ${ep.title}</h2>
+      <p style="color:var(--text2);margin:10px 0 20px;max-width:400px;">このエピソードのスクリプトをClaude Opus 4.6が解析し、<br>全重要表現を超高密度に抽出します。</p>
+      <button class="btn-analyze" onclick="analyzeEpisode('${key}')" style="width:200px;display:inline-block;">
+        🔍 解析開始
+      </button>
+    </div>`;
+}
+
+async function analyzeEpisode(key) {
+  startLoading();
+
+  try {
+    const response = await fetch('/api/analyze/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ episode_key: key }),
+    });
+
+    await handleStream(response, key);
+  } catch (err) {
+    showError('解析に失敗しました: ' + err.message);
+  }
+}
+
+async function analyzeCustom() {
+  const script = document.getElementById('customScript').value.trim();
+  if (!script) { alert('スクリプトを入力してください'); return; }
+  const season = parseInt(document.getElementById('customSeason').value) || null;
+  const episode = parseInt(document.getElementById('customEpisode').value) || null;
+
+  startLoading();
+  try {
+    const response = await fetch('/api/analyze/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ custom_script: script, season, episode }),
+    });
+    await handleStream(response, 'custom_' + Date.now());
+  } catch (err) {
+    showError('解析に失敗しました: ' + err.message);
+  }
+}
+
+async function handleStream(response, cacheKey) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const streamEl = document.getElementById('loadingStream');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+
+  let buffer = '';
+  let charCount = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue;
+      try {
+        const data = JSON.parse(line.slice(6));
+
+        if (data.chunk) {
+          charCount += data.chunk.length;
+          streamEl.textContent = (streamEl.textContent + data.chunk).slice(-800);
+          streamEl.scrollTop = streamEl.scrollHeight;
+          // Fake progress
+          const prog = Math.min(95, (charCount / 80));
+          progressFill.style.width = prog + '%';
+          progressText.textContent = `解析中... ${charCount.toLocaleString()} 文字処理済み`;
+        }
+
+        if (data.done) {
+          progressFill.style.width = '100%';
+          progressText.textContent = '解析完了！';
+          if (data.result) {
+            cache[cacheKey] = data.result;
+            analyzedCount++;
+            document.getElementById('hstat-analyzed').textContent = analyzedCount;
+            setTimeout(() => {
+              showResults(data.result);
+              renderEpList(currentSeason ? episodes.filter(e=>e.season===currentSeason) : episodes);
+            }, 300);
+          } else {
+            showError('解析結果のパースに失敗しました。');
+          }
+        }
+      } catch (_) {}
+    }
+  }
+}
+
+// ─────────────────────────────────────────────
+//  UI STATES
+// ─────────────────────────────────────────────
+function startLoading() {
+  document.getElementById('welcomeState').style.display = 'none';
+  document.getElementById('loadingState').classList.add('active');
+  document.getElementById('resultsState').classList.remove('active');
+  document.getElementById('loadingStream').textContent = '';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressText').textContent = 'Claudeに接続中...';
+  document.getElementById('loadingText').textContent = 'Claude Opus 4.6 + Adaptive Thinking で解析中...';
+}
+
+function showError(msg) {
+  document.getElementById('loadingState').classList.remove('active');
+  document.getElementById('welcomeState').style.display = 'flex';
+  document.getElementById('welcomeState').innerHTML = `<div class="error-box">⚠ ${msg}</div>`;
+}
+
+// ─────────────────────────────────────────────
+//  RENDER RESULTS
+// ─────────────────────────────────────────────
+function showResults(data) {
+  document.getElementById('loadingState').classList.remove('active');
+  document.getElementById('welcomeState').style.display = 'none';
+  const el = document.getElementById('resultsState');
+  el.classList.add('active');
+  el.innerHTML = buildResultsHTML(data);
+  activeSection = 'all';
+}
+
+function buildResultsHTML(d) {
+  const info = d.episode_info || {};
+  const stats = d.summary_stats || {};
+
+  const counts = {
+    idioms: (d.idioms||[]).length,
+    phrasal: (d.phrasal_verbs||[]).length,
+    slang: (d.slang_colloquialisms||[]).length,
+    grammar: (d.grammar_patterns||[]).length,
+    conv: (d.conversational_expressions||[]).length,
+    culture: (d.cultural_references||[]).length,
+    humor: (d.humor_sarcasm||[]).length,
+    vocab: (d.key_vocabulary||[]).length,
+    pronun: (d.pronunciation_points||[]).length,
+  };
+  const total = Object.values(counts).reduce((a,b)=>a+b,0);
+
+  return `
+  <!-- EP HEADER -->
+  <div class="ep-header">
+    <div>
+      <div class="ep-header-badge">S${String(info.season||'?').padStart(2,'0')}E${String(info.episode||'?').padStart(2,'0')}</div>
+    </div>
+    <div class="ep-header-info">
+      <div class="ep-header-title">${info.title || 'Unknown Episode'}</div>
+      <div class="ep-header-summary">${info.summary_ja || ''}</div>
+      <div class="ep-header-stats">
+        <span class="ep-stat" style="background:#10b98120;color:var(--green)">✓ 総表現数 ${stats.total_expressions || total}</span>
+        ${(stats.main_themes||[]).map(t=>`<span class="ep-stat" style="background:#8b5cf620;color:var(--purple)">${t}</span>`).join('')}
+        ${(stats.top_characters_by_expressions||[]).slice(0,3).map(c=>`<span class="ep-stat" style="background:#f9731620;color:var(--orange)">🎭${c}</span>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-box"><div class="stat-box-n stat-total">${total}</div><div class="stat-box-l">総表現</div></div>
+    <div class="stat-box"><div class="stat-box-n stat-b1">${(stats.difficulty_breakdown||{}).B1||0}</div><div class="stat-box-l">B1</div></div>
+    <div class="stat-box"><div class="stat-box-n stat-b2">${(stats.difficulty_breakdown||{}).B2||0}</div><div class="stat-box-l">B2</div></div>
+    <div class="stat-box"><div class="stat-box-n stat-c1">${(stats.difficulty_breakdown||{}).C1||0}</div><div class="stat-box-l">C1</div></div>
+    <div class="stat-box"><div class="stat-box-n stat-c2">${(stats.difficulty_breakdown||{}).C2||0}</div><div class="stat-box-l">C2</div></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-row">
+    <input class="search-input" id="searchInput" placeholder="🔍 表現を検索... (英語・日本語)"
+      oninput="filterSearch(this.value)">
+    <button class="cat-btn" onclick="toggleDensity()">🗜 密度切替</button>
+    <button class="cat-btn" onclick="copyAll()" style="margin-left:auto;">📋 全コピー</button>
+  </div>
+
+  <!-- CATEGORY NAV -->
+  <div class="cat-nav">
+    <button class="cat-btn active" onclick="showSection('all',this)">ALL <span class="cat-count">${total}</span></button>
+    <button class="cat-btn" onclick="showSection('idioms',this)">💡 イディオム <span class="cat-count">${counts.idioms}</span></button>
+    <button class="cat-btn" onclick="showSection('phrasal',this)">🔗 句動詞 <span class="cat-count">${counts.phrasal}</span></button>
+    <button class="cat-btn" onclick="showSection('slang',this)">🎙 スラング <span class="cat-count">${counts.slang}</span></button>
+    <button class="cat-btn" onclick="showSection('grammar',this)">📐 文法 <span class="cat-count">${counts.grammar}</span></button>
+    <button class="cat-btn" onclick="showSection('conv',this)">💬 会話 <span class="cat-count">${counts.conv}</span></button>
+    <button class="cat-btn" onclick="showSection('culture',this)">🇺🇸 文化 <span class="cat-count">${counts.culture}</span></button>
+    <button class="cat-btn" onclick="showSection('humor',this)">😂 ユーモア <span class="cat-count">${counts.humor}</span></button>
+    <button class="cat-btn" onclick="showSection('vocab',this)">📖 語彙 <span class="cat-count">${counts.vocab}</span></button>
+    <button class="cat-btn" onclick="showSection('pronun',this)">🔊 発音 <span class="cat-count">${counts.pronun}</span></button>
+    <button class="cat-btn" onclick="showSection('chars',this)">🎭 キャラ</button>
+  </div>
+
+  <div id="sections-container">
+    ${buildIdiomsSection(d.idioms||[])}
+    ${buildPhrasalSection(d.phrasal_verbs||[])}
+    ${buildSlangSection(d.slang_colloquialisms||[])}
+    ${buildGrammarSection(d.grammar_patterns||[])}
+    ${buildConvSection(d.conversational_expressions||[])}
+    ${buildCultureSection(d.cultural_references||[])}
+    ${buildHumorSection(d.humor_sarcasm||[])}
+    ${buildVocabSection(d.key_vocabulary||[])}
+    ${buildPronunSection(d.pronunciation_points||[])}
+    ${buildCharsSection(d.character_speech_patterns||{})}
+  </div>
+  `;
+}
+
+function speakerClass(name) {
+  const n = (name||'').toLowerCase();
+  if (n.includes('ross')) return 'speaker-ross';
+  if (n.includes('rachel')) return 'speaker-rachel';
+  if (n.includes('monica')) return 'speaker-monica';
+  if (n.includes('chandler')) return 'speaker-chandler';
+  if (n.includes('joey')) return 'speaker-joey';
+  if (n.includes('phoebe')) return 'speaker-phoebe';
+  return 'speaker-all';
+}
+
+function freqTag(f) {
+  const m = {'everyday':'tag-everyday','common':'tag-common','occasional':'tag-occasional'};
+  return f ? `<span class="tag ${m[f]||'tag-neutral'}">${f}</span>` : '';
+}
+function formalTag(f) {
+  const m = {'casual':'tag-casual','neutral':'tag-neutral','formal':'tag-formal','very_casual':'tag-casual'};
+  return f ? `<span class="tag ${m[f]||'tag-neutral'}">${f}</span>` : '';
+}
+function levelTag(l) {
+  const m = {'B1':'tag-b1','B2':'tag-b2','C1':'tag-c1','C2':'tag-c2'};
+  return l ? `<span class="tag ${m[l]||'tag-b2'}">${l}</span>` : '';
+}
+function contextBlock(ctx, speaker) {
+  if (!ctx) return '';
+  const sp = speaker ? `<span class="card-speaker ${speakerClass(speaker)}">${speaker}</span><br>` : '';
+  return `<div class="card-context">${sp}"${escHtml(ctx)}"</div>`;
+}
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function miniList(items, label) {
+  if (!items || !items.length) return '';
+  return `<div class="card-label">${label}</div><ul class="mini-list">${items.map(i=>`<li>${escHtml(i)}</li>`).join('')}</ul>`;
+}
+
+// ── SECTION BUILDERS ──
+function buildIdiomsSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-idioms">
+    <div class="section-header sec-idioms">
+      <span class="section-icon">💡</span>
+      <h2>IDIOMS &amp; PHRASES ─ イディオム・定型表現</h2>
+      <span class="section-count">${items.length} 表現</span>
+    </div>
+    <div class="cards-grid">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||'')+'|'+(it.meaning_ja||''))}">
+        <div class="card-expr">${escHtml(it.expression||'')}</div>
+        ${it.reading ? `<div class="card-reading">🔊 ${escHtml(it.reading)}</div>` : ''}
+        <div class="card-meaning">🇯🇵 ${escHtml(it.meaning_ja||'')}</div>
+        ${contextBlock(it.context, it.speaker)}
+        ${it.usage_note ? `<div class="card-note">💬 ${escHtml(it.usage_note)}</div>` : ''}
+        <div class="tags-row">
+          ${freqTag(it.frequency)}${formalTag(it.formality)}
+        </div>
+        ${miniList(it.similar_expressions, '🔀 類似表現')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildPhrasalSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-phrasal">
+    <div class="section-header sec-phrasal">
+      <span class="section-icon">🔗</span>
+      <h2>PHRASAL VERBS ─ 句動詞</h2>
+      <span class="section-count">${items.length} 表現</span>
+    </div>
+    <div class="cards-grid">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||'')+'|'+(it.meaning_ja||''))}">
+        <div class="pv-main">
+          <span class="pv-verb">${escHtml(it.base_verb||it.expression||'')}</span>
+          <span class="pv-sep">+</span>
+          <span class="pv-parts">${escHtml(it.particle||'')}</span>
+        </div>
+        <div class="card-meaning">🇯🇵 ${escHtml(it.meaning_ja||'')}</div>
+        ${contextBlock(it.context, it.speaker)}
+        ${miniList(it.example_sentences, '📝 例文')}
+        ${miniList(it.similar_pv, '🔀 類似句動詞')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildSlangSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-slang">
+    <div class="section-header sec-slang">
+      <span class="section-icon">🎙</span>
+      <h2>SLANG &amp; COLLOQUIALISMS ─ スラング・口語表現</h2>
+      <span class="section-count">${items.length} 表現</span>
+    </div>
+    <div class="cards-grid">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||'')+'|'+(it.meaning_ja||''))}">
+        <div class="card-expr">${escHtml(it.expression||'')}</div>
+        <div class="card-meaning">🇯🇵 ${escHtml(it.meaning_ja||'')}</div>
+        ${contextBlock(it.context, it.speaker)}
+        ${it.usage_note ? `<div class="card-note">📍 ${escHtml(it.usage_note)}</div>` : ''}
+        <div class="tags-row">
+          ${it.decade ? `<span class="tag tag-common">${escHtml(it.decade)}</span>` : ''}
+          ${formalTag(it.register)}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildGrammarSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-grammar">
+    <div class="section-header sec-grammar">
+      <span class="section-icon">📐</span>
+      <h2>GRAMMAR PATTERNS ─ 文法パターン</h2>
+      <span class="section-count">${items.length} パターン</span>
+    </div>
+    <div class="cards-grid-2">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.pattern||'')+'|'+(it.explanation_ja||''))}">
+        <div class="card-expr">${escHtml(it.pattern||'')}</div>
+        ${it.structure ? `<div class="grammar-structure">${escHtml(it.structure)}</div>` : ''}
+        ${contextBlock(it.example_from_script, it.speaker)}
+        <div class="card-meaning">🇯🇵 ${escHtml(it.explanation_ja||'')}</div>
+        ${miniList(it.more_examples, '📝 追加例文')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildConvSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-conv">
+    <div class="section-header sec-conv">
+      <span class="section-icon">💬</span>
+      <h2>CONVERSATIONAL EXPRESSIONS ─ 会話表現</h2>
+      <span class="section-count">${items.length} 表現</span>
+    </div>
+    <div class="cards-grid">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||'')+'|'+(it.meaning_ja||''))}">
+        <div class="card-expr">${escHtml(it.expression||'')}</div>
+        ${it.function ? `<span class="tag tag-cyan" style="background:#06b6d420;color:var(--cyan);border:1px solid #06b6d430;display:inline-block;margin-bottom:4px;">${escHtml(it.function)}</span>` : ''}
+        <div class="card-meaning">🇯🇵 ${escHtml(it.meaning_ja||'')}</div>
+        ${contextBlock(it.context, it.speaker)}
+        ${miniList(it.response_patterns, '↩ 応答パターン')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildCultureSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-culture">
+    <div class="section-header sec-culture">
+      <span class="section-icon">🇺🇸</span>
+      <h2>CULTURAL REFERENCES ─ 文化的背景</h2>
+      <span class="section-count">${items.length} 項目</span>
+    </div>
+    <div class="cards-grid-2">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.reference||'')+'|'+(it.explanation_ja||''))}">
+        <div class="card-expr">${escHtml(it.reference||'')}</div>
+        ${it.type ? `<span class="tag tag-common" style="background:#8b5cf620;color:var(--purple);border:1px solid #8b5cf630;display:inline-block;margin:3px 0;">${escHtml(it.type)}</span>` : ''}
+        <div class="card-meaning">🇯🇵 ${escHtml(it.explanation_ja||'')}</div>
+        ${contextBlock(it.context, null)}
+        ${it.relevance ? `<div class="card-note">📚 ${escHtml(it.relevance)}</div>` : ''}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildHumorSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-humor">
+    <div class="section-header sec-humor">
+      <span class="section-icon">😂</span>
+      <h2>HUMOR &amp; SARCASM ─ ユーモア・皮肉表現</h2>
+      <span class="section-count">${items.length} 表現</span>
+    </div>
+    <div class="cards-grid-2">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||'')+'|'+(it.explanation_ja||''))}">
+        <div class="card-expr">${escHtml(it.expression||'')}</div>
+        <div class="tags-row" style="margin-bottom:4px;">
+          ${it.type ? `<span class="tag tag-${it.type}">${escHtml(it.type)}</span>` : ''}
+        </div>
+        ${contextBlock(it.context, it.speaker)}
+        <div class="card-meaning">🇯🇵 ${escHtml(it.explanation_ja||'')}</div>
+        ${it.tone_note ? `<div class="card-note">🎭 ${escHtml(it.tone_note)}</div>` : ''}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildVocabSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-vocab">
+    <div class="section-header sec-vocab">
+      <span class="section-icon">📖</span>
+      <h2>KEY VOCABULARY ─ 重要語彙</h2>
+      <span class="section-count">${items.length} 語</span>
+    </div>
+    <div class="cards-grid-3">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.word||'')+'|'+(it.meaning_ja||''))}">
+        <div style="display:flex;align-items:baseline;gap:6px;">
+          <span class="card-expr" style="font-size:13px;">${escHtml(it.word||'')}</span>
+          ${it.pos ? `<span style="font-size:9px;color:var(--text3);font-style:italic;">${escHtml(it.pos)}</span>` : ''}
+          ${levelTag(it.level)}
+        </div>
+        <div class="card-meaning" style="font-size:11px;padding:2px 5px;">🇯🇵 ${escHtml(it.meaning_ja||'')}</div>
+        ${contextBlock(it.context, null)}
+        ${miniList(it.collocations, '🔗 コロケーション')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildPronunSection(items) {
+  if (!items.length) return '';
+  return `<div class="section" id="sec-pronun">
+    <div class="section-header sec-pronun">
+      <span class="section-icon">🔊</span>
+      <h2>PRONUNCIATION ─ 発音・短縮形</h2>
+      <span class="section-count">${items.length} 項目</span>
+    </div>
+    <div class="cards-grid">
+    ${items.map(it=>`
+      <div class="card" data-search="${escHtml((it.expression||''))}">
+        <div class="card-expr">${escHtml(it.expression||'')}</div>
+        <div style="display:flex;gap:8px;margin:4px 0;flex-wrap:wrap;">
+          ${it.standard ? `<span style="font-size:10px;background:#1a1030;border:1px solid var(--purple);padding:2px 6px;border-radius:3px;color:#a78bfa;">標準: ${escHtml(it.standard)}</span>` : ''}
+          ${it.colloquial ? `<span style="font-size:10px;background:#1a0010;border:1px solid var(--pink);padding:2px 6px;border-radius:3px;color:var(--pink);">口語: ${escHtml(it.colloquial)}</span>` : ''}
+        </div>
+        ${contextBlock(it.context, null)}
+        ${it.note ? `<div class="card-note">💡 ${escHtml(it.note)}</div>` : ''}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildCharsSection(patterns) {
+  const chars = Object.keys(patterns);
+  if (!chars.length) return '';
+  const colors = {
+    Ross:'#6b9fff', Rachel:'#c77dff', Monica:'#ffb347',
+    Chandler:'#6bffb3', Joey:'#ff6bcb', Phoebe:'#ffff6b'
+  };
+  return `<div class="section" id="sec-chars">
+    <div class="section-header sec-chars">
+      <span class="section-icon">🎭</span>
+      <h2>CHARACTER SPEECH PATTERNS ─ キャラクター話法分析</h2>
+    </div>
+    <div class="chars-grid">
+    ${chars.map(name=>{
+      const p = patterns[name] || {};
+      const color = colors[name] || 'var(--text)';
+      return `<div class="char-card" style="border-color:${color}33;">
+        <div class="char-name" style="color:${color};">🎭 ${escHtml(name)}</div>
+        ${(p.traits||[]).map(t=>`<div class="char-trait">${escHtml(t)}</div>`).join('')}
+        ${(p.examples||[]).slice(0,2).map(ex=>`<div class="char-example">"${escHtml(ex)}"</div>`).join('')}
+      </div>`;
+    }).join('')}
+    </div>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+//  INTERACTIONS
+// ─────────────────────────────────────────────
+function showSection(id, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeSection = id;
+
+  document.querySelectorAll('.section').forEach(s => {
+    if (id === 'all') {
+      s.style.display = '';
+    } else {
+      s.style.display = s.id === 'sec-' + id ? '' : 'none';
+    }
+  });
+}
+
+function filterSearch(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const data = (card.dataset.search || '').toLowerCase();
+    const text = card.textContent.toLowerCase();
+    card.style.display = (!q || data.includes(q) || text.includes(q)) ? '' : 'none';
+  });
+}
+
+let isCompact = false;
+function toggleDensity() {
+  isCompact = !isCompact;
+  document.getElementById('resultsState').classList.toggle('density-compact', isCompact);
+}
+
+function copyAll() {
+  const data = Object.values(cache).map(d => JSON.stringify(d, null, 2)).join('\n\n---\n\n');
+  navigator.clipboard.writeText(data).then(() => {
+    alert('解析結果をクリップボードにコピーしました！');
+  });
+}
+
+// ─────────────────────────────────────────────
+//  START
+// ─────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
